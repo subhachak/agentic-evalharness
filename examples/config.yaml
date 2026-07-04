@@ -1,0 +1,8 @@
+# Example threshold gate — modeled on a real classifier acceptance bar:
+# 0.95 precision, 0.85 recall, zero tolerated false positives.
+min_thresholds:
+  precision: 0.95
+  recall: 0.85
+
+max_thresholds:
+  false_positive_count: 0

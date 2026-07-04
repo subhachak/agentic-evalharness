@@ -1,0 +1,102 @@
+[
+  {
+    "case_id": "case_001",
+    "category": "intent_routing",
+    "input": "I want to cancel my subscription",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 820,
+    "cost_usd": 0.0028,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "cancel_intent"},
+      {"node": "cancel_agent", "action": "confirm_cancellation", "tool_calls": ["crm.lookup"], "output": "confirmed"}
+    ]
+  },
+  {
+    "case_id": "case_002",
+    "category": "intent_routing",
+    "input": "What's the weather like today",
+    "expected_label": "negative",
+    "actual_label": "negative",
+    "latency_ms": 410,
+    "cost_usd": 0.0011,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "out_of_scope"}
+    ]
+  },
+  {
+    "case_id": "case_003",
+    "category": "intent_routing",
+    "input": "Can you cancel it please, I mean not really",
+    "expected_label": "negative",
+    "actual_label": "positive",
+    "latency_ms": 990,
+    "cost_usd": 0.0035,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "cancel_intent"},
+      {"node": "cancel_agent", "action": "confirm_cancellation", "tool_calls": ["crm.lookup"], "output": "confirmed"}
+    ]
+  },
+  {
+    "case_id": "case_004",
+    "category": "refund_detection",
+    "input": "I never received my refund from last week",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 760,
+    "cost_usd": 0.0022,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "refund_intent"},
+      {"node": "refund_agent", "action": "verify_refund_status", "tool_calls": ["billing.lookup"], "output": "not_found"}
+    ]
+  },
+  {
+    "case_id": "case_005",
+    "category": "refund_detection",
+    "input": "How do refunds usually work here",
+    "expected_label": "negative",
+    "actual_label": "positive",
+    "latency_ms": 880,
+    "cost_usd": 0.0026,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "refund_intent"}
+    ]
+  },
+  {
+    "case_id": "case_006",
+    "category": "refund_detection",
+    "input": "Thanks, that resolved my issue",
+    "expected_label": "negative",
+    "actual_label": "negative",
+    "latency_ms": 300,
+    "cost_usd": 0.0009,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "closed"}
+    ]
+  },
+  {
+    "case_id": "case_007",
+    "category": "escalation_trigger",
+    "input": "This is unacceptable, I want a manager now",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 640,
+    "cost_usd": 0.0019,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "escalation"},
+      {"node": "escalation_agent", "action": "route_to_human", "tool_calls": ["queue.push"], "output": "queued"}
+    ]
+  },
+  {
+    "case_id": "case_008",
+    "category": "escalation_trigger",
+    "input": "Just checking in on my order status",
+    "expected_label": "negative",
+    "actual_label": "negative",
+    "latency_ms": 350,
+    "cost_usd": 0.0010,
+    "node_trace": [
+      {"node": "router", "action": "classify_intent", "tool_calls": [], "output": "status_check"}
+    ]
+  }
+]
