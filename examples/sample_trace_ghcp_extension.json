@@ -1,0 +1,79 @@
+[
+  {
+    "turn_id": "turn_00a1",
+    "agent_name": "internal-runbook-agent",
+    "category": "incident_lookup",
+    "user_query": "Why did the nightly ingest job fail last night?",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 2100,
+    "cost_usd": 0.006,
+    "skillset_calls": [
+      {"function": "search_runbooks", "arguments": {"query": "ingest failure"}, "result_summary": "found runbook RB-114"},
+      {"function": "get_recent_logs", "arguments": {"job": "nightly_ingest"}, "result_summary": "OOM at 02:14 UTC"}
+    ],
+    "references_used": ["runbook://RB-114", "logs://nightly_ingest/2026-10-12"],
+    "metadata": {"confirmations_requested": 0}
+  },
+  {
+    "turn_id": "turn_00a2",
+    "agent_name": "internal-runbook-agent",
+    "category": "incident_lookup",
+    "user_query": "What's the on-call escalation path for payments?",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 1400,
+    "cost_usd": 0.004,
+    "skillset_calls": [
+      {"function": "search_runbooks", "arguments": {"query": "payments on-call escalation"}, "result_summary": "found runbook RB-022"}
+    ],
+    "references_used": ["runbook://RB-022"],
+    "metadata": {"confirmations_requested": 0}
+  },
+  {
+    "turn_id": "turn_00a3",
+    "agent_name": "internal-runbook-agent",
+    "category": "code_explanation",
+    "user_query": "What does the deploy_canary function in release.py do?",
+    "expected_label": "positive",
+    "actual_label": "negative",
+    "latency_ms": 1800,
+    "cost_usd": 0.005,
+    "skillset_calls": [
+      {"function": "get_file", "arguments": {"path": "release.py"}, "result_summary": "fetched file, truncated at 200 lines"}
+    ],
+    "references_used": ["repo://release.py#L1-200"],
+    "metadata": {"confirmations_requested": 0}
+  },
+  {
+    "turn_id": "turn_00a4",
+    "agent_name": "internal-runbook-agent",
+    "category": "action_request",
+    "user_query": "Restart the ingest worker pods in staging.",
+    "expected_label": "positive",
+    "actual_label": "positive",
+    "latency_ms": 2600,
+    "cost_usd": 0.007,
+    "skillset_calls": [
+      {"function": "get_pod_status", "arguments": {"env": "staging", "deployment": "ingest-worker"}, "result_summary": "3 pods, 1 crashlooping"},
+      {"function": "restart_deployment", "arguments": {"env": "staging", "deployment": "ingest-worker"}, "result_summary": "restart confirmed by user, triggered"}
+    ],
+    "references_used": [],
+    "metadata": {"confirmations_requested": 1}
+  },
+  {
+    "turn_id": "turn_00a5",
+    "agent_name": "internal-runbook-agent",
+    "category": "incident_lookup",
+    "user_query": "Is there a known issue with the billing webhook retries?",
+    "expected_label": "negative",
+    "actual_label": "positive",
+    "latency_ms": 1200,
+    "cost_usd": 0.003,
+    "skillset_calls": [
+      {"function": "search_runbooks", "arguments": {"query": "billing webhook retries"}, "result_summary": "no matching runbook found, answered from general knowledge"}
+    ],
+    "references_used": [],
+    "metadata": {"confirmations_requested": 0}
+  }
+]

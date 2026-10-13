@@ -11,6 +11,8 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from .adapters.ghcp_coding_agent import GHCPCodingAgentAdapter
+from .adapters.ghcp_extension import GHCPExtensionAdapter
 from .adapters.langgraph_adapter import LangGraphAdapter
 from .gate import ThresholdGate
 from .mast import HeuristicMastClassifier
@@ -19,12 +21,14 @@ from .scorers import MultiAxisScorer
 from .storage import RunHistoryStore
 
 app = typer.Typer(
-    help="Agentic Eval Harness — framework-agnostic multi-agent evaluation.",
+    help="Agentic Eval Harness — regression-gating infrastructure for GitHub Copilot agents.",
     no_args_is_help=True,
 )
 console = Console()
 
 ADAPTERS = {
+    "ghcp_coding_agent": GHCPCodingAgentAdapter,
+    "ghcp_extension": GHCPExtensionAdapter,
     "langgraph": LangGraphAdapter,
 }
 
@@ -42,7 +46,7 @@ def _git_sha() -> Optional[str]:
 def run(
     trace: Path = typer.Option(..., help="Path to raw trace JSON file (list of framework-native records)"),
     config: Path = typer.Option(..., help="Path to gate config YAML"),
-    framework: str = typer.Option("langgraph", help="Framework adapter to use"),
+    framework: str = typer.Option("ghcp_coding_agent", help="Framework adapter to use"),
     db: Path = typer.Option("evalharness_runs.db", help="Path to SQLite run history DB"),
 ):
     """Run a full eval: adapt -> score -> classify -> gate -> persist -> report."""

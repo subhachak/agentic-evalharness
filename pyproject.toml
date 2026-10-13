@@ -1,7 +1,7 @@
 [project]
 name = "agentic-evalharness"
 version = "0.1.0"
-description = "Framework-agnostic evaluation and regression-gating infrastructure for multi-agent AI systems."
+description = "Regression-gating infrastructure for GitHub Copilot agents (coding agent, custom Extensions) — CI-native, trace-based, framework-agnostic core."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -20,3 +20,8 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

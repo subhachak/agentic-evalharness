@@ -1,3 +1,5 @@
+from evalharness.adapters.ghcp_coding_agent import GHCPCodingAgentAdapter
+from evalharness.adapters.ghcp_extension import GHCPExtensionAdapter
 from evalharness.gate import ThresholdGate
 from evalharness.mast import HeuristicMastClassifier, MastMode
 from evalharness.schema import AgentStep, EvalCase, EvalRun
@@ -65,3 +67,50 @@ def test_mast_skips_correct_cases():
     case = _case("c1", "positive", "positive")
     mode = HeuristicMastClassifier().classify(case)
     assert mode == MastMode.UNCLASSIFIED
+
+
+def test_ghcp_coding_agent_adapter():
+    raw = [{
+        "session_id": "s1",
+        "issue_number": 1,
+        "issue_title": "Fix bug",
+        "category": "bug_fix",
+        "expected_outcome": "pr_merged",
+        "actual_outcome": "pr_merged",
+        "latency_ms": 1000,
+        "cost_usd": 0.1,
+        "steps": [
+            {"tool": "read_file", "path": "a.py", "summary": "read file"},
+            {"tool": "github_pr_push", "summary": "pushed commit"},
+        ],
+        "ci_checks_passed": True,
+    }]
+    cases = GHCPCodingAgentAdapter().adapt(raw)
+    assert len(cases) == 1
+    assert cases[0].case_id == "s1"
+    assert cases[0].framework == "ghcp_coding_agent"
+    assert cases[0].is_correct
+    assert len(cases[0].steps) == 2
+    assert cases[0].steps[0].tool_calls == ["read_file"]
+
+
+def test_ghcp_extension_adapter():
+    raw = [{
+        "turn_id": "t1",
+        "agent_name": "runbook-agent",
+        "category": "incident_lookup",
+        "user_query": "why did it fail",
+        "expected_label": "accurate",
+        "actual_label": "inaccurate",
+        "latency_ms": 500,
+        "cost_usd": 0.01,
+        "skillset_calls": [
+            {"function": "search_runbooks", "arguments": {}, "result_summary": "no match"},
+        ],
+    }]
+    cases = GHCPExtensionAdapter().adapt(raw)
+    assert len(cases) == 1
+    assert cases[0].case_id == "t1"
+    assert cases[0].framework == "ghcp_extension"
+    assert not cases[0].is_correct
+    assert cases[0].steps[0].agent_role == "runbook-agent"

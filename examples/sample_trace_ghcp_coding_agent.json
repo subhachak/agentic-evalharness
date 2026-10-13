@@ -1,0 +1,90 @@
+[
+  {
+    "session_id": "copilot-session-a1b2c3",
+    "issue_number": 482,
+    "issue_title": "Fix off-by-one in pagination",
+    "category": "bug_fix",
+    "expected_outcome": "positive",
+    "actual_outcome": "positive",
+    "latency_ms": 184000,
+    "cost_usd": 0.42,
+    "steps": [
+      {"tool": "read_file", "path": "src/pagination.py", "summary": "located page_size usage"},
+      {"tool": "str_replace_editor", "path": "src/pagination.py", "summary": "fixed boundary condition"},
+      {"tool": "bash", "command": "pytest tests/test_pagination.py", "summary": "tests passed"},
+      {"tool": "github_pr_push", "summary": "pushed commit, opened PR #491"}
+    ],
+    "ci_checks_passed": true,
+    "metadata": {"pr_number": 491, "pr_status": "merged"}
+  },
+  {
+    "session_id": "copilot-session-d4e5f6",
+    "issue_number": 487,
+    "issue_title": "Add input validation to signup form",
+    "category": "feature_add",
+    "expected_outcome": "positive",
+    "actual_outcome": "positive",
+    "latency_ms": 221000,
+    "cost_usd": 0.58,
+    "steps": [
+      {"tool": "read_file", "path": "src/forms/signup.py", "summary": "reviewed existing form handler"},
+      {"tool": "str_replace_editor", "path": "src/forms/signup.py", "summary": "added email/password validators"},
+      {"tool": "str_replace_editor", "path": "tests/test_signup.py", "summary": "added validation test cases"},
+      {"tool": "bash", "command": "pytest tests/test_signup.py", "summary": "tests passed"},
+      {"tool": "github_pr_push", "summary": "pushed commit, opened PR #493"}
+    ],
+    "ci_checks_passed": true,
+    "metadata": {"pr_number": 493, "pr_status": "merged"}
+  },
+  {
+    "session_id": "copilot-session-g7h8i9",
+    "issue_number": 490,
+    "issue_title": "Refactor retry logic in webhook sender",
+    "category": "refactor",
+    "expected_outcome": "positive",
+    "actual_outcome": "negative",
+    "latency_ms": 265000,
+    "cost_usd": 0.61,
+    "steps": [
+      {"tool": "read_file", "path": "src/webhooks/sender.py", "summary": "read retry implementation"},
+      {"tool": "str_replace_editor", "path": "src/webhooks/sender.py", "summary": "swapped fixed delay for exponential backoff"},
+      {"tool": "bash", "command": "pytest tests/test_webhooks.py", "summary": "2 tests failed: timeout assertions"},
+      {"tool": "github_pr_push", "summary": "pushed commit, opened PR #495"}
+    ],
+    "ci_checks_passed": false,
+    "metadata": {"pr_number": 495, "pr_status": "closed_unmerged"}
+  },
+  {
+    "session_id": "copilot-session-j1k2l3",
+    "issue_number": 493,
+    "issue_title": "Update README install instructions",
+    "category": "docs",
+    "expected_outcome": "positive",
+    "actual_outcome": "positive",
+    "latency_ms": 62000,
+    "cost_usd": 0.08,
+    "steps": [
+      {"tool": "read_file", "path": "README.md", "summary": "reviewed current install section"},
+      {"tool": "str_replace_editor", "path": "README.md", "summary": "updated pip install command"},
+      {"tool": "github_pr_push", "summary": "pushed commit, opened PR #497"}
+    ],
+    "ci_checks_passed": true,
+    "metadata": {"pr_number": 497, "pr_status": "merged"}
+  },
+  {
+    "session_id": "copilot-session-m4n5o6",
+    "issue_number": 498,
+    "issue_title": "Add caching layer for product catalog",
+    "category": "feature_add",
+    "expected_outcome": "positive",
+    "actual_outcome": "negative",
+    "latency_ms": 420000,
+    "cost_usd": 0.95,
+    "steps": [
+      {"tool": "read_file", "path": "src/catalog/service.py", "summary": "read catalog service"},
+      {"tool": "read_file", "path": "src/catalog/models.py", "summary": "read catalog models"}
+    ],
+    "ci_checks_passed": false,
+    "metadata": {"pr_number": null, "pr_status": "session_timed_out"}
+  }
+]
